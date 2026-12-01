@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunroom Floors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;500&display=swap">
+<style>
+  /* One photo stays put and only the paint changes: a dark, neutral surround so the frames are judged by themselves. */
+  :root {
+    --bg: #171a18; --panel: #202422; --line: #343a36; --fg: #ece9e1; --muted: #a7a89f; --accent: #b9a06a; --on-accent: #1a1a16;
+    --font: "Work Sans", "Segoe UI", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-weight: 300; font-size: 16px; line-height: 1.5; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding-block: 20px 40px;
+          padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 14px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+  h1 { font-weight: 300; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.15; margin: 0; }
+  .views { display: flex; gap: 4px; flex-wrap: wrap; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .views button { padding: 6px 12px; border-radius: 3px; color: var(--muted); font-size: 0.92rem; }
+  .views button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 500; }
+  .book { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+  .stage { display: grid; gap: 10px; min-width: 0; }
+  .photo { position: relative; aspect-ratio: 3 / 2; max-width: 100%; background: var(--panel); touch-action: pan-y; user-select: none; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pager { display: flex; align-items: center; gap: 12px; }
+  .pager button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 3px; font-size: 1.15rem; }
+  .pager button:hover { background: var(--panel); }
+  .now { min-width: 0; flex: 1; }
+  .now b { font-weight: 500; display: block; }
+  .now span { color: var(--muted); font-size: 0.92rem; }
+  .pageno { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
+  aside { display: grid; gap: 14px; min-width: 0; align-content: start; }
+  .group { display: grid; gap: 2px; }
+  .group h2 { font-weight: 500; font-size: 0.95rem; margin: 0 0 2px; }
+  .group p { margin: 0 0 6px; color: var(--muted); font-size: 0.86rem; }
+  .frame { display: grid; grid-template-columns: 1.4em 44px minmax(0, 1fr); gap: 2px 8px; align-items: center; width: 100%; text-align: left; padding: 7px 8px; border-left: 2px solid transparent; }
+  .frame:hover { background: var(--panel); }
+  .frame[aria-current="true"] { background: var(--panel); border-left-color: var(--accent); }
+  .frame .n { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 500; }
+  .frame .w { font-weight: 500; font-size: 0.92rem; }
+  .frame img { width: 44px; height: 44px; grid-row: 1 / 3; }
+  .frame .t { grid-column: 3; color: var(--muted); font-size: 0.84rem; }
+  .notes { color: var(--muted); font-size: 0.86rem; max-width: 76ch; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .notes p { margin: 0; }
+  .notes a { color: var(--accent); }
+  @media (max-width: 900px) { .book { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Sunroom Floors</h1>
+    <div class="views" role="group" aria-label="View">
+      <button data-view="_ColorPick" aria-pressed="true">Whole room</button>
+      <button data-view="_LookBack" aria-pressed="false">Mud zone</button>
+      <button data-view="_WindowCorner" aria-pressed="false">Window corner</button>
+    </div>
+  </header>
+  <div class="book">
+    <div class="stage">
+      <div class="photo" id="photo"><img id="shot" alt=""></div>
+      <div class="pager">
+        <button id="prev" aria-label="Previous option">&#8249;</button>
+        <div class="now" aria-live="polite"><b id="nowWall"></b><span id="nowTrim"></span></div>
+        <span class="pageno" id="pageno"></span>
+        <button id="next" aria-label="Next option">&#8250;</button>
+      </div>
+    </div>
+    <aside id="list"></aside>
+  </div>
+  <div class="notes">
+    <p>Flip with the arrow keys, the buttons, or a swipe. Only the floor changes: the camera, light and exposure are the same in all three, so the brightness difference between floors is real.</p>
+    <p>The room is the chosen palette: walls SW 0016 Billiard Green in eggshell, trim and crown SW 2833 Roycroft Vellum in semi-gloss, doors SW 2847 Roycroft Bottle Green in satin, ceiling SW 7008 Alabaster. Midday in fall.</p>
+    <p>Each floor is built from Home Depot's product photo, laid plank by plank. The Pergo photo is a swatch of a laid floor with short planks, so the render shows shorter joints than the real 47-inch planks. The Lifeproof photos are close-ups of one plank, so a knot repeats more than it would in a real box. Judge color and tone.</p>
+    <p>The paint comparisons are in the <a href="../flipbook/">flip book</a>, and the chosen palette from every angle is <a href="../green/">here</a>.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var FRAMES = [
+    { id: "everly_oak", name: "Pergo Warm Everly Oak", t: "Laminate, PE-694589" },
+    { id: "fresh_oak", name: "Lifeproof Fresh Oak", t: "Luxury vinyl plank, HA-461638" },
+    { id: "dusk_cherry", name: "Lifeproof Dusk Cherry", t: "Luxury vinyl plank, HA-059551" }
+  ];
+  var i = 0, view = "_ColorPick";
+  var shot = document.getElementById("shot"), list = document.getElementById("list");
+  var src = function (f, v) { return "book/" + f.id + v + ".jpg"; };
+  var label = function (f) { return f.name; };
+  var trimLine = function (f) { return f.t; };
+  FRAMES.forEach(function (f, fi) {
+    var b = document.createElement("button"); b.className = "frame"; b.id = "f" + fi;
+    var a = document.createElement("span"); a.className = "n"; a.textContent = fi + 1;
+    var im = document.createElement("img"); im.src = "book/" + f.id + "_swatch.jpg"; im.alt = ""; im.width = 44; im.height = 44;
+    var c = document.createElement("span"); c.className = "w"; c.textContent = f.name;
+    var d = document.createElement("span"); d.className = "t"; d.textContent = f.t;
+    b.appendChild(a); b.appendChild(im); b.appendChild(c); b.appendChild(d);
+    b.addEventListener("click", function () { show(fi); });
+    list.appendChild(b);
+  });
+  function show(n) {
+    i = (n + FRAMES.length) % FRAMES.length;
+    var f = FRAMES[i];
+    shot.src = src(f, view); shot.alt = label(f) + ". " + trimLine(f);
+    document.getElementById("nowWall").textContent = label(f);
+    document.getElementById("nowTrim").textContent = trimLine(f);
+    document.getElementById("pageno").textContent = (i + 1) + " of " + FRAMES.length;
+    FRAMES.forEach(function (x, k) { document.getElementById("f" + k).setAttribute("aria-current", k === i ? "true" : "false"); });
+  }
+  document.getElementById("prev").addEventListener("click", function () { show(i - 1); });
+  document.getElementById("next").addEventListener("click", function () { show(i + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); show(i + 1); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(i - 1); }
+  });
+  document.querySelectorAll(".views button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      view = b.getAttribute("data-view");
+      document.querySelectorAll(".views button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      show(i);
+    });
+  });
+  var photo = document.getElementById("photo"), x0 = null;
+  photo.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+  photo.addEventListener("pointerup", function (e) {
+    if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+  });
+  // load every frame up front so flipping is instant
+  ["_ColorPick", "_LookBack", "_WindowCorner"].forEach(function (v) { FRAMES.forEach(function (f) { new Image().src = src(f, v); }); });
+  show(0);
+})();
+</script>
+</body>
+</html>
