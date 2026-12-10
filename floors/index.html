@@ -78,7 +78,7 @@
   <div class="notes">
     <p>Flip with the arrow keys, the buttons, or a swipe. Only the floor changes: the camera, light and exposure are the same in the sunny frames, so the brightness difference between floors is real. The grey-day frames are an overcast January midday with no sun, exposed one stop under a camera's auto setting and held the same for all of them, so they compare with each other and not with the sunny frames.</p>
     <p>The room is the chosen palette: walls SW 0016 Billiard Green in eggshell, trim and crown SW 2833 Roycroft Vellum in semi-gloss, doors SW 2847 Roycroft Bottle Green in satin, ceiling SW 7008 Alabaster. Midday in fall, except the grey-day frames.</p>
-    <p>Each floor is built from Home Depot's product photo, laid plank by plank. Those photos are of laid floors, so the joint pattern is the photo's rather than the real 48-inch planks. Judge color and tone.</p>
+    <p>Each floor is built from the store's product photo, Home Depot or Floor &amp; Decor, laid plank by plank. Those photos are of laid floors, so the joint pattern is the photo's rather than the real 48-inch planks. Judge color and tone.</p>
     <p>The paint comparisons are in the <a href="../flipbook/">flip book</a>, and the chosen palette from every angle is <a href="../green/">here</a>.</p>
   </div>
 </div>
@@ -87,9 +87,13 @@
 (function () {
   var FRAMES = [
     { id: "pinecrest_oak", name: "Lifeproof Pinecrest Place Oak", t: "Luxury vinyl plank, 22 mil, I233111L" },
-    { id: "washburn_oak", name: "Lifeproof Washburn Oak", t: "Luxury vinyl plank, 22 mil, I2410091L" },
+    { id: "washburn_oak", name: "Lifeproof Washburn Oak", t: "Home Depot. Luxury vinyl plank, 22 mil, 6.5 mm, 8.7 x 48 in, I2410091L" },
+    { id: "sea_cliff", name: "NuCore Sea Cliff", t: "Floor &amp; Decor. Rigid core vinyl plank, 22 mil, 6.5 mm, 9 x 60 in, cork pad, SKU 101363810" },
+    { id: "palmer_oak", name: "DuraLux Palmer Oak", t: "Floor &amp; Decor. Rigid core vinyl plank, 20 mil, 5 mm, 7 x 48 in, foam back, SKU 101462257" },
     { id: "pinecrest_oak_grey", name: "Pinecrest Place Oak, grey day", t: "Heavy overcast January midday, exposed one stop under auto" },
-    { id: "washburn_oak_grey", name: "Washburn Oak, grey day", t: "Same light and exposure as the Pinecrest grey day" }
+    { id: "washburn_oak_grey", name: "Washburn Oak, grey day", t: "Same light and exposure as the Pinecrest grey day" },
+    { id: "sea_cliff_grey", name: "Sea Cliff, grey day", t: "Same light and exposure as the Pinecrest grey day" },
+    { id: "palmer_oak_grey", name: "Palmer Oak, grey day", t: "Same light and exposure as the Pinecrest grey day" }
   ];
   var i = 0, view = "_ColorPick";
   var shot = document.getElementById("shot"), list = document.getElementById("list");
